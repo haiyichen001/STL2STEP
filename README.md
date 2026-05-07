@@ -7,35 +7,35 @@ End-to-end STL to STEP reverse engineering with zero manual intervention. Combin
 ```
 STL file (triangle mesh)
   │
-  ├─ GAT: per-triangle 6-class classification (plane/cylinder/sphere/cone/torus/freeform)
-  ├─ MLP Edge: boundary detection between adjacent triangles
-  ├─ Connected Components + Area-Weighted Vote: group triangles into faces
+  ├─ GAT: per-triangle 6-class classification
+  ├─ MLP Edge: boundary detection
+  ├─ Connected Components + Area-Weighted Vote
   │
   ▼
 Per-face numerical fitting:
   ├─ Plane: RANSAC + least-squares
-  ├─ Cylinder: axis estimation + radius optimization
-  ├─ Cone: apex + semi-angle fitting
-  ├─ Sphere: center + radius least-squares
+  ├─ Cylinder: axis + radius optimization
+  ├─ Cone: apex + semi-angle
+  ├─ Sphere: center + radius LSQ
   ├─ Torus: axis + major/minor radius
-  └─ Freeform: B-Spline surface interpolation via OCC
+  └─ Freeform: B-Spline via OCC
   │
   ▼
-B-Rep construction → STEP file output
+B-Rep construction → STEP output
 ```
 
 ## Components
 
 | Component | Method | Accuracy |
 |-----------|--------|----------|
-| Face classification | GAT (Graph Attention Network) + JK + DropEdge + SWA | 88% |
-| Edge classification | MLP (4-dim features, 3-seed ensemble) | 99.3% |
-| Numerical fitting | RANSAC + least-squares via pythonOCC | - |
+| Face classification | GAT + JK + DropEdge + SWA | 88% |
+| Edge classification | MLP ensemble (3-seed) | 99.3% |
+| Numerical fitting | RANSAC + LSQ via pythonOCC | - |
 | STEP output | OCC STEPControl_Writer | - |
 
 ## Dependencies
 
-- pythonOCC (OpenCASCADE geometric kernel)
+- pythonOCC (OpenCASCADE)
 - PyTorch + PyTorch Geometric
 - trimesh, numpy, scipy
 
